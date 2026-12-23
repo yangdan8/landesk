@@ -476,6 +476,9 @@ impl Client {
             crate::get_rendezvous_server(1_000).await
         } else {
             if other_server == PUBLIC_SERVER {
+                if RENDEZVOUS_SERVERS.is_empty() {
+                    bail!("No public rendezvous server configured; use a direct LAN IP instead");
+                }
                 (
                     check_port(RENDEZVOUS_SERVERS[0], RENDEZVOUS_PORT),
                     RENDEZVOUS_SERVERS[1..]
