@@ -28,13 +28,7 @@ pub enum CoreMainAction {
     ExitFailure(hbb_common::anyhow::Error),
 }
 
-#[cfg(target_os = "macos")]
-fn finish_macos_update(result: hbb_common::ResultType<()>) -> Option<CoreMainAction> {
-    match result {
-        Ok(()) => None,
-        Err(err) => Some(CoreMainAction::ExitFailure(err)),
-    }
-}
+
 
 /// shared by flutter and sciter main function
 ///
@@ -251,37 +245,6 @@ pub fn core_main() -> Option<CoreMainAction> {
                     log::error!("Failed to uninstall: {}", err);
                 }
                 return None;
-            } else if args[0] == "--update" {
-                // The elevated updater cannot delete its running verified copy.
-                if let Err(err) = platform::schedule_current_verified_update_file_cleanup() {
-                    log::warn!("Failed to schedule verified update file cleanup: {}", err);
-                }
-                if config::is_disable_installation() {
-                    return None;
-                }
-
-                let text = match crate::platform::prepare_custom_client_update() {
-                    Err(e) => {
-                        log::error!("Error preparing custom client update: {}", e);
-                        "Update failed!".to_string()
-                    }
-                    Ok(false) => "Update failed!".to_string(),
-                    Ok(true) => match platform::update_me(false) {
-                        Ok(_) => "Updated successfully!".to_string(),
-                        Err(err) => {
-                            log::error!("Failed with error: {err}");
-                            "Update failed!".to_string()
-                        }
-                    },
-                };
-                Toast::new(Toast::POWERSHELL_APP_ID)
-                    .title(&config::APP_NAME.read().unwrap())
-                    .text1(&translate(text))
-                    .sound(Some(Sound::Default))
-                    .duration(Duration::Short)
-                    .show()
-                    .ok();
-                return None;
             } else if args[0] == "--after-install" {
                 if let Err(err) = platform::run_after_install() {
                     log::error!("Failed to after-install: {}", err);
@@ -363,12 +326,7 @@ pub fn core_main() -> Option<CoreMainAction> {
                 return None;
             }
         }
-        #[cfg(target_os = "macos")]
-        {
-            if args[0] == "--update" {
-                return finish_macos_update(crate::manual_update::execute_macos_update(&args));
-            }
-        }
+
         if args[0] == "--remove" {
             if args.len() == 2 {
                 // sleep a while so that process of removed exe exit
