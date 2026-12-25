@@ -1314,7 +1314,9 @@ fn get_api_server_(api: String, custom: String) -> String {
             return format!("http://{}", s);
         }
     }
-    "https://admin.rustdesk.com".to_owned()
+    // LAN-only build: no public API-server fallback, so account login and address
+    // book can only reach a configured LAN hbbs API and never admin.rustdesk.com.
+    "".to_owned()
 }
 
 #[inline]
@@ -3309,6 +3311,13 @@ mod tests {
             get_api_server_("".to_owned(), "2001:db8::1".to_owned()),
             "http://[2001:db8::1]:21114"
         );
+    }
+
+    #[test]
+    fn test_api_server_has_no_public_fallback() {
+        // LAN-only build: with no custom rendezvous/api-server configured, the API
+        // server must be empty rather than falling back to admin.rustdesk.com.
+        assert_eq!(get_api_server_("".to_owned(), "".to_owned()), "");
     }
 
     #[test]
