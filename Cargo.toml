@@ -21,6 +21,10 @@ name = "service"
 path = "src/service.rs"
 
 [[bin]]
+name = "rustdesk"
+path = "src/main.rs"
+
+[[bin]]
 name = "landesk"
 path = "src/main.rs"
 
