@@ -26,7 +26,7 @@ use winapi::{
 };
 
 #[link(name = "Newdev")]
-extern "system" {
+unsafe extern "system" {
     fn UpdateDriverForPlugAndPlayDevicesW(
         hwnd_parent: HWND,
         hardware_id: LPCWSTR,

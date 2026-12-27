@@ -1216,7 +1216,7 @@ fn calibration_context(
     drm: &[DrmDisplayInfo],
     wire_idx: usize,
     wl: &scrap::wayland::display::Displays,
-    gen: u64,
+    r#gen: u64,
 ) -> Result<CalContext, &'static str> {
     if wl.displays.is_empty() || (wl.displays.len() == 1 && drm.len() > 1) {
         return Err("partial wayland snapshot");
@@ -1238,7 +1238,7 @@ fn calibration_context(
     Ok(CalContext {
         rect: (r.x, r.y, r.w, r.h),
         physical_size: (info.width as i32, info.height as i32),
-        built_gen: gen,
+        built_gen: r#gen,
     })
 }
 
@@ -1335,7 +1335,7 @@ fn usable_sample(
         return None;
     }
     let s = s?;
-    if s.gen != ctx.built_gen || s.map_epoch != map_epoch {
+    if s.r#gen != ctx.built_gen || s.map_epoch != map_epoch {
         return None;
     }
     if !(CURSOR_CAL_MIN_INPUT_AGE_MS..=CURSOR_CAL_MAX_INPUT_AGE_MS).contains(&s.age_ms) {
@@ -1427,33 +1427,33 @@ const CURSOR_CAL_CACHE_CAP: usize = 64;
 
 /// An entry is replaced or dropped only by its own generation or a newer one: a receive thread
 /// still running on the old layout cannot undo what the rebuilt stream confirmed.
-fn store_cursor_cal(wire_id: u64, h: Hotspot, gen: u64) {
+fn store_cursor_cal(wire_id: u64, h: Hotspot, r#gen: u64) {
     let mut cache = CURSOR_CAL_CACHE.lock().unwrap();
-    if cache.get(&wire_id).is_some_and(|(_, g)| *g > gen) {
+    if cache.get(&wire_id).is_some_and(|(_, g)| *g > r#gen) {
         return;
     }
     if cache.len() >= CURSOR_CAL_CACHE_CAP && !cache.contains_key(&wire_id) {
-        cache.retain(|_, (_, g)| *g > gen);
+        cache.retain(|_, (_, g)| *g > r#gen);
         if cache.len() >= CURSOR_CAL_CACHE_CAP {
             return;
         }
     }
-    cache.insert(wire_id, (h, gen));
+    cache.insert(wire_id, (h, r#gen));
 }
-fn forget_cursor_cal(wire_id: u64, gen: u64) {
+fn forget_cursor_cal(wire_id: u64, r#gen: u64) {
     let mut cache = CURSOR_CAL_CACHE.lock().unwrap();
-    if cache.get(&wire_id).is_some_and(|(_, g)| *g <= gen) {
+    if cache.get(&wire_id).is_some_and(|(_, g)| *g <= r#gen) {
         cache.remove(&wire_id);
     }
 }
 /// The correction confirmed for this shape under this generation, if any. A stream of another
 /// generation gets none and serves the wire hotspot until a pair confirms one.
-fn cached_cursor_cal(wire_id: u64, gen: u64) -> Option<Hotspot> {
+fn cached_cursor_cal(wire_id: u64, r#gen: u64) -> Option<Hotspot> {
     CURSOR_CAL_CACHE
         .lock()
         .unwrap()
         .get(&wire_id)
-        .filter(|(_, g)| *g == gen)
+        .filter(|(_, g)| *g == r#gen)
         .map(|(h, _)| *h)
 }
 
@@ -3077,18 +3077,18 @@ mod drm_capturer_tests {
     fn peer(pos: Pos, seq: u64) -> crate::server::input_service::PeerAbsSample {
         peer_under(pos, seq, CAL_GEN, 0)
     }
-    /// A sample injected under layout generation `gen` and input-mapping count `map_epoch`.
+    /// A sample injected under layout generation `r#gen` and input-mapping count `map_epoch`.
     fn peer_under(
         pos: Pos,
         seq: u64,
-        gen: u64,
+        r#gen: u64,
         map_epoch: u64,
     ) -> crate::server::input_service::PeerAbsSample {
         crate::server::input_service::PeerAbsSample {
             pos,
             age_ms: 400,
             seq,
-            gen,
+            r#gen,
             map_epoch,
         }
     }
@@ -3127,10 +3127,10 @@ mod drm_capturer_tests {
         sample: Option<crate::server::input_service::PeerAbsSample>,
         display: i32,
         epoch: u64,
-        (gen, map_gen, map_epoch): (u64, u64, u64),
+        (r#gen, map_gen, map_epoch): (u64, u64, u64),
     ) {
         for _ in 0..=CURSOR_CAL_STABLE_TICKS {
-            on_cursor_plane(cal, Some(plane), || sample, false, gen, map_gen, map_epoch, display, epoch);
+            on_cursor_plane(cal, Some(plane), || sample, false, r#gen, map_gen, map_epoch, display, epoch);
         }
     }
     fn served(display: i32) -> (u64, i32, i32) {

@@ -174,19 +174,19 @@ pub(crate) fn input_map_gen() -> u64 {
 pub(crate) fn input_map_epoch() -> u64 {
     INPUT_MAP_EPOCH.load(Ordering::Relaxed)
 }
-/// The device acknowledged a range for generation `gen` (on the session-init path, the one read
+/// The device acknowledged a range for generation `r#gen` (on the session-init path, the one read
 /// before the rect was computed, which can predate a move the poll has not seen yet). Samples
 /// injected before now were mapped by the previous range; the count moves first.
 #[cfg(all(target_os = "linux", feature = "drm"))]
-pub(super) fn note_input_map_adopted(gen: u64) {
+pub(super) fn note_input_map_adopted(r#gen: u64) {
     INPUT_MAP_EPOCH.fetch_add(1, Ordering::Relaxed);
-    INPUT_MAP_GEN.store(gen, Ordering::Release);
+    INPUT_MAP_GEN.store(r#gen, Ordering::Release);
 }
-/// The range the device already runs fits the layout of `gen`. Not an adoption: the samples
+/// The range the device already runs fits the layout of `r#gen`. Not an adoption: the samples
 /// injected under it stay valid.
 #[cfg(all(target_os = "linux", feature = "drm"))]
-pub(super) fn note_input_map_ready(gen: u64) {
-    INPUT_MAP_GEN.store(gen, Ordering::Release);
+pub(super) fn note_input_map_ready(r#gen: u64) {
+    INPUT_MAP_GEN.store(r#gen, Ordering::Release);
 }
 /// An apply is starting: until the device acknowledges it no range is ready, samples from before
 /// now do not count, and the recorded rect is forgotten, so a failed or timed-out apply (the device
@@ -269,9 +269,9 @@ pub(super) fn run_uinput_apply<R: Send + 'static>(
 /// The generation a range is recorded under: none for the raw DRM union, which is not a compositor
 /// layout any stream was built from.
 #[cfg(all(target_os = "linux", feature = "drm"))]
-pub(super) fn input_map_label(gen: u64, from_compositor: bool) -> u64 {
+pub(super) fn input_map_label(r#gen: u64, from_compositor: bool) -> u64 {
     if from_compositor {
-        gen
+        r#gen
     } else {
         u64::MAX
     }

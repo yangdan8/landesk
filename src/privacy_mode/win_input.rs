@@ -187,7 +187,7 @@ pub fn unhook() -> ResultType<()> {
     Ok(())
 }
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn privacy_mode_hook_keyboard(
     code: c_int,
     w_param: WPARAM,
@@ -243,7 +243,7 @@ pub extern "system" fn privacy_mode_hook_keyboard(
     unsafe { CallNextHookEx(NULL as _, code, w_param, l_param) }
 }
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn privacy_mode_hook_mouse(
     code: c_int,
     w_param: WPARAM,

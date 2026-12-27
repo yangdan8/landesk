@@ -1124,7 +1124,7 @@ pub(crate) struct PeerAbsSample {
     /// independent, whatever the cursor plane did in between.
     pub seq: u64,
     /// The layout generation the point was mapped against.
-    pub gen: u64,
+    pub r#gen: u64,
     /// The input-mapping epoch at injection: a sample from before a range adoption was mapped by
     /// the old range. See `display_service::input_map_epoch`.
     pub map_epoch: u64,
@@ -1136,10 +1136,10 @@ pub(crate) struct PeerAbsSample {
 #[cfg(all(target_os = "linux", feature = "drm"))]
 pub(crate) fn note_peer_absolute_move(x: i32, y: i32) {
     let seq = PEER_ABS_SEQ.fetch_add(1, Ordering::Relaxed) + 1;
-    let gen = scrap::wayland::display::wayland_snapshot_generation();
+    let r#gen = scrap::wayland::display::wayland_snapshot_generation();
     let map_epoch = super::display_service::input_map_epoch();
     *LATEST_PEER_ABS_POS.lock().unwrap() =
-        Some(((x, y), std::time::Instant::now(), seq, gen, map_epoch));
+        Some(((x, y), std::time::Instant::now(), seq, r#gen, map_epoch));
 }
 
 /// The pointer moved by a path that has no post-remap absolute position to offer: a relative
@@ -1162,12 +1162,12 @@ fn forget_sample_and_move<G>(lock: impl FnOnce() -> G, move_to: impl FnOnce(G)) 
 
 #[cfg(all(target_os = "linux", feature = "drm"))]
 pub(crate) fn last_peer_abs_sample() -> Option<PeerAbsSample> {
-    let (pos, at, seq, gen, map_epoch) = (*LATEST_PEER_ABS_POS.lock().unwrap())?;
+    let (pos, at, seq, r#gen, map_epoch) = (*LATEST_PEER_ABS_POS.lock().unwrap())?;
     Some(PeerAbsSample {
         pos,
         age_ms: at.elapsed().as_millis() as u64,
         seq,
-        gen,
+        r#gen,
         map_epoch,
     })
 }
