@@ -29,10 +29,9 @@ pub mod ipc;
     feature = "flutter"
 )))]
 pub mod ui;
+#[allow(dead_code)]
 pub(crate) mod update_metadata;
 pub(crate) mod update_hash;
-#[cfg(target_os = "macos")]
-mod manual_update;
 mod version;
 pub use version::*;
 #[cfg(any(target_os = "android", target_os = "ios", feature = "flutter"))]

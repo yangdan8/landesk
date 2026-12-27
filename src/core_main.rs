@@ -28,8 +28,6 @@ pub enum CoreMainAction {
     ExitFailure(hbb_common::anyhow::Error),
 }
 
-
-
 /// shared by flutter and sciter main function
 ///
 /// [Note]

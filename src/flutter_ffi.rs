@@ -1826,7 +1826,7 @@ pub fn main_get_last_remote_id() -> String {
 }
 
 pub fn main_get_software_update_url() {
-    crate::common::check_software_update();
+    // LAN-only build: no software update checks.
 }
 
 pub fn main_get_home_dir() -> String {
