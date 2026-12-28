@@ -1,4 +1,4 @@
-# RustDesk Guide
+# Landesk Guide
 
 ## Project Layout
 
@@ -212,7 +212,7 @@ Peers of different versions still connect to each other, and unattended hosts ar
 * A missing local Windows, macOS or Linux machine is no reason to skip an end-to-end test or to hand it back to the author: run it on a GitHub-hosted runner (`windows-2022`, `windows-11-arm`, `macos-latest`, `ubuntu-24.04`).
 * Start the workflow with a `push` to a throwaway branch (`workflow_dispatch` only sees workflows on the default branch), and delete the branch afterwards.
 * Test the PR's CI artifact, or a build made in the workflow, and record the commit, runner image and result in the PR.
-* Peers need no rendezvous server: before the first start, write `password` in `RustDesk.toml` and `direct-server = 'Y'`, `custom-rendezvous-server = '127.0.0.1'` in `RustDesk2.toml`, then connect to `127.0.0.1:21118` with `--connect ... --password <pw>` or a small protocol client.
+* Peers need no rendezvous server: before the first start, write `password` in `Landesk.toml` and `direct-server = 'Y'`, `custom-rendezvous-server = '127.0.0.1'` in `Landesk2.toml`, then connect to `127.0.0.1:21118` with `--connect ... --password <pw>` or a small protocol client.
 * Script any step that waits for a person, such as UAC, and say so in the PR. On `windows-2022` the job is a full administrator and UAC asks nothing; for a standard or split-token user, create one with `New-LocalUser` and start the app with `CreateProcessWithLogonW`.
 * Logs and artifacts of this repository are public: use throwaway accounts and passwords, print no IDs or tokens, and encrypt anything you take out.
 * Put PR screenshots in a secret gist (`gh gist create` without `--public`, then push the PNGs with git, since it takes no binary files) and embed them by their `gist.githubusercontent.com/<user>/<id>/raw/<sha>/<file>` URL.
@@ -249,7 +249,7 @@ Then translate that source into the file's target language (infer the language f
 
 * Only fill empty values. Never change keys, and never touch existing non-empty translations.
 * Preserve placeholders (`{}`) and escape sequences (`\n`, `\"`) exactly as in the source.
-* Do not translate brand or technical tokens: `RustDesk`, `Socks5`, `TLS`, `UAC`, `Wayland`, `X11`, `TCP`, `UDP`, `2FA`, `RDP`, `D3D`, etc.
+* Do not translate brand or technical tokens: `Landesk`, `Socks5`, `TLS`, `UAC`, `Wayland`, `X11`, `TCP`, `UDP`, `2FA`, `RDP`, `D3D`, etc.
 * Copy URL values (e.g. `doc_*` keys) verbatim from `en.rs`.
 
 ### Adding new keys (feature work)

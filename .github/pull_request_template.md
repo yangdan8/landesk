@@ -1,7 +1,7 @@
 <!--
 Read these before opening a PR. They apply whether the code is AI-generated or written by hand:
-- Feature PRs need maintainer approval first: https://github.com/rustdesk/rustdesk/discussions/17223
-- End-to-end testing on real devices or GitHub-hosted runners is mandatory: https://github.com/rustdesk/rustdesk/discussions/17225
+- Feature PRs need maintainer approval first: https://github.com/yangdan8/landesk/discussions/17223
+- End-to-end testing on real devices or GitHub-hosted runners is mandatory: https://github.com/yangdan8/landesk/discussions/17225
 
 PRs that skip these requirements, leave the sections below empty, or have an
 unjustifiably large regression surface may be closed without review.
@@ -25,7 +25,7 @@ guarantee that the implementation will be accepted.
 
 Fixes #
 
-Feature approval ([required for features](https://github.com/rustdesk/rustdesk/discussions/17223)):
+Feature approval ([required for features](https://github.com/yangdan8/landesk/discussions/17223)):
 
 ## What and why
 
@@ -40,13 +40,13 @@ Do not claim a fix based on reasoning alone.
 Real devices and GitHub-hosted runners both count. If you lack a device for a platform
 this PR touches, we suggest a runner (windows-2022, windows-11-arm, macos-latest,
 ubuntu-24.04, or an Android emulator on ubuntu-24.04). More in AGENTS.md:
-https://github.com/rustdesk/rustdesk/blob/master/AGENTS.md#end-to-end-tests-on-a-platform-you-do-not-have
+https://github.com/yangdan8/landesk/blob/master/AGENTS.md#end-to-end-tests-on-a-platform-you-do-not-have
 - Enable Actions in your fork, start your workflow with a push to a throwaway branch
   there, and delete the branch afterwards.
 - Test this PR's CI artifact, or a build made in the workflow.
 - A direct connection between two peers on the same runner needs no server: before
-  the first start of the controlled peer, write `password` in its RustDesk.toml and
-  `direct-server = 'Y'`, `custom-rendezvous-server = '127.0.0.1'` in its RustDesk2.toml,
+  the first start of the controlled peer, write `password` in its Landesk.toml and
+  `direct-server = 'Y'`, `custom-rendezvous-server = '127.0.0.1'` in its Landesk2.toml,
   start it, then connect to 127.0.0.1:21118 with `--connect ... --password <pw>`. An
   Android emulator connects to a peer on its runner at 10.0.2.2:21118.
 - If this PR changes what one peer sends to another (protocol fields, clipboard data,
@@ -124,8 +124,8 @@ New code that only runs when the new feature is used does not need to be listed.
 
 ## Checklist
 
-- [ ] Features: a maintainer approved this in a discussion before I started, as required by [#17223](https://github.com/rustdesk/rustdesk/discussions/17223). Unapproved feature PRs may be closed without review.
-- [ ] I tested this end to end on every platform it touches, on real devices or GitHub-hosted runners, as required by [#17225](https://github.com/rustdesk/rustdesk/discussions/17225), and the results above come from those runs.
+- [ ] Features: a maintainer approved this in a discussion before I started, as required by [#17223](https://github.com/yangdan8/landesk/discussions/17223). Unapproved feature PRs may be closed without review.
+- [ ] I tested this end to end on every platform it touches, on real devices or GitHub-hosted runners, as required by [#17225](https://github.com/yangdan8/landesk/discussions/17225), and the results above come from those runs.
 - [ ] Bug fixes: I reproduced the original issue on master and confirmed this PR fixes it.
 - [ ] UI added, changed, or affected: I uploaded a video or screenshots above that prove the change.
 - [ ] I re-tested the existing functionality listed under "Regression surface".

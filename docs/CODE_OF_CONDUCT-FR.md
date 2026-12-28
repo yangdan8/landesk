@@ -65,7 +65,7 @@ désigné lors d'un événement en ligne ou hors ligne.
 
 Les cas de comportements abusifs, harcelants ou autrement inacceptables peuvent
 être signalés aux responsables de la communauté chargés de l'application à
-[info@rustdesk.com](mailto:info@rustdesk.com).
+[yangdan1@wps.cn](mailto:yangdan1@wps.cn).
 Toutes les plaintes seront examinées et feront l'objet d'une enquête rapide et
 équitable.
 
