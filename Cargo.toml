@@ -1,15 +1,15 @@
-[package]
-name = "rustdesk"
+﻿[package]
+name = "landesk"
 version = "1.0.0"
 authors = ["rustdesk <info@rustdesk.com>"]
 edition = "2024"
 build= "build.rs"
-description = "RustDesk Remote Desktop"
+description = "Landesk Remote Desktop"
 default-run = "landesk"
 rust-version = "1.99"
 
 [lib]
-name = "librustdesk"
+name = "liblandesk"
 crate-type = ["cdylib", "staticlib", "rlib"]
 
 [[bin]]
@@ -19,10 +19,6 @@ path = "src/naming.rs"
 [[bin]]
 name = "service"
 path = "src/service.rs"
-
-[[bin]]
-name = "rustdesk"
-path = "src/main.rs"
 
 [[bin]]
 name = "landesk"
@@ -279,9 +275,9 @@ webrtc-sctp = { git = "https://github.com/rustdesk-org/webrtc", rev = "e4e17990e
 
 [package.metadata.winres]
 LegalCopyright = "Copyright © 2026 Purslane Tech Pte. Ltd. All rights reserved."
-ProductName = "RustDesk"
-FileDescription = "RustDesk Remote Desktop"
-OriginalFilename = "rustdesk.exe"
+ProductName = "Landesk"
+FileDescription = "Landesk Remote Desktop"
+OriginalFilename = "landesk.exe"
 
 [target.'cfg(target_os="windows")'.build-dependencies]
 winres = "0.1"
@@ -298,8 +294,8 @@ docopt = "1.1"
 tokio = { version = "1.44", features = ["test-util"] }
 
 [package.metadata.bundle]
-name = "RustDesk"
-identifier = "com.carriez.rustdesk"
+name = "Landesk"
+identifier = "com.carriez.landesk"
 icon = ["res/32x32.png", "res/128x128.png", "res/128x128@2x.png"]
 osx_minimum_system_version = "10.14"
 # View Camera needs NSCameraUsageDescription or macOS kills the process at the

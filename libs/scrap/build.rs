@@ -241,8 +241,8 @@ fn main() {
     if target.unwrap().target_pointer_width() != "64" {
         // panic!("Only support 64bit system");
     }
-    env::remove_var("CARGO_CFG_TARGET_FEATURE");
-    env::set_var("CARGO_CFG_TARGET_FEATURE", "crt-static");
+    unsafe { env::remove_var("CARGO_CFG_TARGET_FEATURE") };
+    unsafe { env::set_var("CARGO_CFG_TARGET_FEATURE", "crt-static") };
 
     find_package("libyuv");
     gen_vcpkg_package("libvpx", "vpx_ffi.h", "vpx_ffi.rs", "^[vV].*");

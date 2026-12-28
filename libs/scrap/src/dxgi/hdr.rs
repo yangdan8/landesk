@@ -559,7 +559,7 @@ struct DISPLAYCONFIG_SDR_WHITE_LEVEL {
 }
 
 #[link(name = "user32")]
-extern "system" {
+unsafe extern "system" {
     fn GetDisplayConfigBufferSizes(
         flags: u32,
         numPathArrayElements: *mut u32,

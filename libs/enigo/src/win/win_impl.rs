@@ -8,7 +8,7 @@ use crate::win::keycodes::*;
 use crate::{Key, KeyboardControllable, MouseButton, MouseControllable};
 use std::mem::*;
 
-extern "system" {
+unsafe extern "system" {
     pub fn GetLastError() -> DWORD;
 }
 

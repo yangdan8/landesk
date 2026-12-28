@@ -44,7 +44,7 @@ pub const LOAD_LIBRARY_SAFE_CURRENT_DIRS: u32 = 8192;
 pub const LOAD_LIBRARY_SEARCH_SYSTEM32_NO_FORWARDER: u32 = 16384;
 pub const LOAD_LIBRARY_OS_INTEGRITY_CONTINUITY: u32 = 32768;
 
-extern "C" {
+unsafe extern "C" {
     pub static GUID_WICPixelFormat32bppRGBA: GUID;
 }
 
@@ -110,7 +110,7 @@ pub type MagImageScalingCallback = ::std::option::Option<
     ) -> BOOL,
 >;
 
-extern "C" {
+unsafe extern "C" {
     pub fn MagShowSystemCursor(fShowCursor: BOOL) -> BOOL;
 }
 pub type MagInitializeFunc = ::std::option::Option<unsafe extern "C" fn() -> BOOL>;

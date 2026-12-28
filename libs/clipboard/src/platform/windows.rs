@@ -518,7 +518,7 @@ pub struct _cliprdr_client_context {
 
 // #[link(name = "user32")]
 // #[link(name = "ole32")]
-extern "C" {
+unsafe extern "C" {
     pub(crate) fn init_cliprdr(context: *mut CliprdrClientContext) -> BOOL;
     pub(crate) fn uninit_cliprdr(context: *mut CliprdrClientContext) -> BOOL;
     pub(crate) fn empty_cliprdr(context: *mut CliprdrClientContext, connID: UINT32) -> BOOL;
